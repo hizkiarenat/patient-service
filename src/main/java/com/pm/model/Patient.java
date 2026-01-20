@@ -18,6 +18,9 @@ public class Patient {
     @GeneratedValue (strategy = GenerationType.AUTO)
     private UUID id;
 
+    @NotNull
+    private String name;
+    
     @Email
     @Column(unique = true)
     private String email;
@@ -71,9 +74,17 @@ public class Patient {
         this.registeredDate = registeredDate;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     @Override
     public String toString() {
-        return "Patient [id=" + id + ", email=" + email + ", address=" + address + ", dateOfBirth=" + dateOfBirth
-                + ", registeredDate=" + registeredDate + "]";
+        return "Patient [id=" + id + ", name=" + name + ", email=" + email + ", address=" + address + ", dateOfBirth="
+                + dateOfBirth + ", registeredDate=" + registeredDate + "]";
     }
 }
